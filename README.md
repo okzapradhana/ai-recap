@@ -4,7 +4,21 @@ Turn a year of local AI coding activity into a 53-second story. The skill produc
 
 ## Install and run
 
-Clone this repository. Install Python 3.12 or newer and FFmpeg with `ffprobe` and the `libx264` encoder available on your path. Set up a Python environment from the repository root.
+Once this repository is public, install the skill with the Skills CLI.
+
+```sh
+npx skills add okzapradhana/ai-recap
+```
+
+Then paste this into your local coding agent.
+
+> Use the ai-recap skill to generate my 2026 recap from my local AI coding logs and Git history. Follow the installed SKILL.md, reuse the bundled Blood assets, and export the personalized HTML report and matching MP4. Tell me where the files are saved.
+
+The agent needs terminal access and permission to read your local coding logs. A cloud chat with GitHub browsing can read the public [skill instructions](skills/ai-recap/SKILL.md). Generating your recap requires access to your local files and runtime.
+
+### Run from a checkout
+
+Install Python 3.12 or newer and FFmpeg with `ffprobe` and the `libx264` encoder available on your path. From the repository root, set up a Python environment and run the skill.
 
 ```sh
 python3 -m venv .venv
@@ -12,7 +26,7 @@ python3 -m venv .venv
 .venv/bin/python skills/ai-recap/run.py --out ./my-recap
 ```
 
-On Windows, use `.venv\Scripts\python.exe` in place of `.venv/bin/python`. In a skill-enabled agent, install or register the whole `skills/ai-recap` directory, then ask the agent to run `$ai-recap` using that Python environment.
+On Windows, use `.venv\Scripts\python.exe` in place of `.venv/bin/python`.
 
 Choose a new output directory. Use `--lang en` or `--lang id` for one language. `--home` points the scanner at another home directory. `--online-prs` allows read-only lookups through an authenticated `gh` or `glab`. The default scan stays local.
 
