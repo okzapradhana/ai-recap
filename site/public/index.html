@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="An installable local agent skill that turns your 2026 coding tool logs and git history into a private 13-beat animated story.">
+<meta property="og:title" content="AI Recap 2026">
+<meta property="og:description" content="Your 2026 in AI Coding. One local agent skill for a 13-beat animated recap story.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://recap.okzapradhana.com">
+<meta property="og:image" content="https://recap.okzapradhana.com/assets/og-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310163b'/%3E%3Cpolygon points='16,6 26,24 6,24' fill='%23ffd477'/%3E%3C/svg%3E">
+<link rel="preload" href="./assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/poster-beat01.webp" as="image" type="image/webp" media="(min-width: 901px)" fetchpriority="high">
+<link rel="stylesheet" href="./styles.css">
+<title>AI Recap 2026</title>
+</head>
+<body>
+
+<div class="canopy-page" data-sky-root data-weather="dawn" data-sky-tone="light" data-glow-target>
+  <div class="sky-backdrop sky-backdrop--dawn" aria-hidden="true"></div>
+  <div class="sky-backdrop sky-backdrop--noon" aria-hidden="true"></div>
+  <div class="sky-backdrop sky-backdrop--dusk" aria-hidden="true"></div>
+  <div class="sky-backdrop sky-backdrop--storm" aria-hidden="true"></div>
+  <div class="sky-backdrop sky-backdrop--midnight" aria-hidden="true"></div>
+
+  <div class="canopy-sky">
+    <div class="sky-lightning" data-sky-lightning aria-hidden="true"></div>
+
+    <svg class="sky-stars" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="#fff4d6">
+        <rect x="118" y="42" width="2.2" height="2.2"/>
+        <rect x="240" y="96" width="2.6" height="2.6"/>
+        <rect x="384" y="34" width="2" height="2"/>
+        <rect x="492" y="72" width="3" height="3"/>
+        <rect x="615" y="28" width="2.2" height="2.2"/>
+        <rect x="782" y="54" width="2.6" height="2.6"/>
+        <rect x="910" y="30" width="2" height="2"/>
+        <rect x="1044" y="88" width="2.6" height="2.6"/>
+        <rect x="1186" y="44" width="2.2" height="2.2"/>
+        <rect x="1312" y="78" width="3" height="3"/>
+        <rect x="312" y="156" width="2" height="2"/>
+        <rect x="860" y="132" width="2.2" height="2.2"/>
+        <rect x="1120" y="148" width="2.2" height="2.2"/>
+      </g>
+    </svg>
+
+    <div class="sky-fireflies" aria-hidden="true">
+      <span class="firefly" style="left:14%;top:92px;animation-delay:0s"></span>
+      <span class="firefly" style="left:26%;top:134px;animation-delay:1.4s"></span>
+      <span class="firefly" style="left:41%;top:78px;animation-delay:2.2s"></span>
+      <span class="firefly" style="left:58%;top:126px;animation-delay:0.7s"></span>
+      <span class="firefly" style="left:71%;top:88px;animation-delay:2.9s"></span>
+      <span class="firefly" style="left:84%;top:136px;animation-delay:1.8s"></span>
+      <span class="firefly" style="left:91%;top:96px;animation-delay:3.3s"></span>
+    </div>
+
+    <div class="horizon-svg horizon-svg--night" aria-hidden="true">
+      <img class="horizon-far" src="./assets/cutouts/mountains-night-far.webp" alt="" width="1440" height="260" decoding="async">
+      <img class="horizon-near" data-horizon-near src="./assets/cutouts/mountains-night-near.webp" alt="" width="1440" height="260" decoding="async">
+    </div>
+
+    <div class="horizon-svg horizon-svg--day" aria-hidden="true">
+      <img class="horizon-far" src="./assets/cutouts/mountains-day-far.webp" alt="" width="1440" height="260" decoding="async">
+      <img class="horizon-near" data-horizon-near src="./assets/cutouts/mountains-day-near.webp" alt="" width="1440" height="260" decoding="async">
+    </div>
+
+    <div class="horizon-svg horizon-svg--dusk" aria-hidden="true">
+      <img class="horizon-far" src="./assets/cutouts/mountains-dusk-far.webp" alt="" width="1440" height="260" decoding="async">
+      <img class="horizon-near" data-horizon-near src="./assets/cutouts/mountains-dusk-near.webp" alt="" width="1440" height="260" decoding="async">
+    </div>
+
+    <div class="sky-controls">
+      <button class="sky-toggle" type="button" data-toggle-sky title="Cycle live weather sync, night sky, and day sky">
+        <span data-sky-icon aria-hidden="true"></span>
+        <span data-sky-label>Dawn mist</span>
+        <span class="sr-only"> (cycle sky mode)</span>
+      </button>
+    </div>
+
+    <button class="celestial-btn canopy-orb" type="button" data-toggle-sky aria-label="Cycle sky lighting mode" title="Click or press T to cycle sky mode">
+      <div class="celestial-orb">
+        <img class="celestial-moon" src="./assets/cutouts/moon.webp" alt="" width="160" height="164" decoding="async">
+        <svg class="celestial-sun" viewBox="0 0 100 100" aria-hidden="true">
+          <polygon points="50,8 78,20 92,50 78,80 50,92 22,80 8,50 22,20" fill="#ffd970"/>
+          <polygon points="50,8 78,20 50,50" fill="#fff2b8"/>
+          <polygon points="22,20 50,8 50,50" fill="#ffe999"/>
+          <polygon points="78,20 92,50 50,50" fill="#ffca54"/>
+          <polygon points="92,50 78,80 50,50" fill="#f7b33e"/>
+          <polygon points="78,80 50,92 50,50" fill="#f0a236"/>
+          <polygon points="50,92 22,80 50,50" fill="#f7b946"/>
+          <polygon points="22,80 8,50 50,50" fill="#ffd15e"/>
+          <polygon points="8,50 22,20 50,50" fill="#ffe285"/>
+        </svg>
+      </div>
+    </button>
+
+    <div class="sky-cloud canopy-cloud-l sky-cloud--a" aria-hidden="true">
+      <img class="cloud-night" src="./assets/cutouts/cloud-twilight.webp" alt="" width="384" height="147" decoding="async">
+      <img class="cloud-day" src="./assets/cutouts/cloud-dawn.webp" alt="" width="384" height="147" decoding="async">
+    </div>
+    <div class="sky-cloud canopy-cloud-r sky-cloud--b" aria-hidden="true">
+      <img class="cloud-night" src="./assets/cutouts/cloud-twilight.webp" alt="" width="384" height="147" decoding="async">
+      <img class="cloud-day" src="./assets/cutouts/cloud-dawn.webp" alt="" width="384" height="147" decoding="async">
+    </div>
+
+    <img class="canopy-birds" src="./assets/cutouts/birds-flock.webp" alt="" width="320" height="154" decoding="async" aria-hidden="true">
+
+    <button class="animal-btn canopy-owl" type="button" data-animal="owl" data-idle="bob" data-bubble-pos="below" data-bubble-align="left" aria-label="Say hi to Barn Owl" title="Click to say hi!">
+      <span class="hi-bubble" role="status" aria-live="polite"></span>
+      <img class="animal-art" src="./assets/cutouts/owl-branch.webp" alt="Barn Owl perched on blossom branch" width="576" height="256" fetchpriority="high">
+    </button>
+
+    <button class="animal-btn canopy-koala" type="button" data-animal="koala" data-idle="sway" data-bubble-pos="below" aria-label="Say hi to Koala" title="Click to say hi!">
+      <span class="hi-bubble" role="status" aria-live="polite"></span>
+      <img class="animal-art" src="./assets/cutouts/koala-branch.webp" alt="Koala clinging to blossom branch" width="256" height="287" loading="lazy" decoding="async">
+    </button>
+
+    <button class="animal-btn canopy-fox" type="button" data-animal="fox" data-idle="bob" data-bubble-pos="below" aria-label="Say hi to Fox" title="Click to say hi!">
+      <span class="hi-bubble" role="status" aria-live="polite"></span>
+      <img class="animal-art" src="./assets/cutouts/fox-ledge.webp" alt="Fox resting on wildflower ledge" width="288" height="203" loading="lazy" decoding="async">
+    </button>
+
+    <button class="animal-btn canopy-monkey" type="button" data-animal="monkey" data-idle="sway" data-bubble-pos="below" data-bubble-align="right" aria-label="Say hi to Monkey" title="Click to say hi!">
+      <span class="hi-bubble" role="status" aria-live="polite"></span>
+      <img class="animal-art" src="./assets/cutouts/monkey-branch.webp" alt="Monkey perched on upper canopy branch" width="424" height="375" fetchpriority="high">
+    </button>
+
+    <main class="canopy-inner">
+      <header class="canopy-hero">
+        <h1 class="hero-headline" data-hero-replay aria-label="Your 2026 in AI Coding" title="Click to replay headline burst">
+          <span class="hero-lead">Your 2026 in</span>
+          <span class="bi-stage" data-hero-stage aria-hidden="true"></span>
+        </h1>
+      </header>
+
+      <section class="canopy-prompt-bar" data-prompt-bar aria-label="AI Recap prompt">
+        <div class="prompt-sweep" data-prompt-sweep aria-hidden="true"></div>
+        <span class="prompt-tag">Paste into your coding agent</span>
+        <div class="prompt-row">
+          <p class="prompt-code" id="prompt-text">Use the https://github.com/okzapradhana/ai-recap skill to generate my 2026 recap from my local AI coding logs and Git history. Follow the installed SKILL.md, reuse the bundled Blood assets, and export the personalized HTML report and matching MP4. Tell me where the files are saved.</p>
+          <button class="copy-btn" type="button" id="copy-prompt" data-copy-for="prompt-text" data-copy-success="Copied prompt">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copy prompt</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- SECTION 1: WHAT THE RECAP READS (Atlas stepping stones + interactive hoverable artifacts) -->
+      <section class="story-section" id="metrics" aria-labelledby="metrics-title">
+        <div class="section-head">
+          <span class="section-kicker">Inside the 53-second video</span>
+          <h2 class="section-title" id="metrics-title">What the recap reads</h2>
+          <p class="section-sub">Follow the four stepping stones. Hover or focus the sample visuals to inspect details.</p>
+        </div>
+
+        <div class="atlas-path" role="tablist" aria-label="Recap metric chapters" data-metrics-tabs>
+          <button class="atlas-stone" type="button" role="tab" id="tab-time" aria-selected="true" aria-controls="panel-atlas" data-chapter-tab="time">
+            <span class="atlas-gem">01</span>
+            <span>Time &amp; streaks</span>
+          </button>
+          <button class="atlas-stone" type="button" role="tab" id="tab-models" aria-selected="false" aria-controls="panel-atlas" data-chapter-tab="models">
+            <span class="atlas-gem">02</span>
+            <span>Models &amp; repos</span>
+          </button>
+          <button class="atlas-stone" type="button" role="tab" id="tab-prompts" aria-selected="false" aria-controls="panel-atlas" data-chapter-tab="prompts">
+            <span class="atlas-gem">03</span>
+            <span>Prompts &amp; rage</span>
+          </button>
+          <button class="atlas-stone" type="button" role="tab" id="tab-cost" aria-selected="false" aria-controls="panel-atlas" data-chapter-tab="cost">
+            <span class="atlas-gem">04</span>
+            <span>Cost &amp; wrap</span>
+          </button>
+        </div>
+
+        <div class="atlas-open-band" id="panel-atlas" role="tabpanel" aria-labelledby="tab-time" data-atlas-band>
+          <div class="atlas-artifact-wrap" data-atlas-artifact></div>
+          <div class="atlas-beats-row" data-atlas-beats></div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: YOUR CODING ANIMAL (Atlas floating rock pedestal + real Python + Blood renders) -->
+      <section class="story-section" id="animals" aria-labelledby="animals-title">
+        <div class="section-head">
+          <span class="section-kicker">Performance-matched finale</span>
+          <h2 class="section-title" id="animals-title">Your coding animal</h2>
+          <p class="section-sub">Tap a specimen below to summon it onto the floating island.</p>
+        </div>
+
+        <div class="atlas-pedestal-grid" data-animal-spotlight aria-live="polite">
+          <div class="atlas-island-stage" data-animal-stage>
+            <img class="atlas-hero-animal" data-animal-img src="./assets/animals/capybara.webp" alt="Capybara" width="520" height="461" loading="lazy" decoding="async">
+            <svg class="atlas-rock" data-animal-rock viewBox="0 0 360 76" preserveAspectRatio="none" aria-hidden="true">
+              <polygon data-rock-rim points="10,12 350,12 330,28 30,28" fill="#82e7cf"/>
+              <polygon points="10,12 132,12 152,28 30,28" fill="#ffffff" opacity="0.28"/>
+              <polygon points="30,28 118,28 96,60" fill="#525670"/>
+              <polygon points="118,28 198,28 182,72 96,60" fill="#3a3d55"/>
+              <polygon points="198,28 282,28 252,64 182,72" fill="#2c2f44"/>
+              <polygon points="282,28 330,28 296,54 252,64" fill="#464962"/>
+            </svg>
+          </div>
+
+          <div class="atlas-bio">
+            <div class="atlas-bio-top">
+              <div>
+                <span class="atlas-bio-tag" data-animal-title style="color:#82e7cf;">Chill Guy</span>
+                <h3 class="atlas-bio-name" data-animal-name>Capybara</h3>
+              </div>
+              <svg class="atlas-radar" viewBox="0 0 180 180" width="136" height="136" aria-hidden="true">
+                <polygon points="90,26 154,90 90,154 26,90" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+                <polygon points="90,54 126,90 90,126 54,90" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+                <line x1="90" y1="26" x2="90" y2="154" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+                <line x1="26" y1="90" x2="154" y2="90" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+                <polygon data-radar-poly points="90,46.8 122.4,90 90,116.4 72.4,90" fill="#82e7cf38" stroke="#82e7cf" stroke-width="2" stroke-linejoin="round"/>
+                <text x="90" y="14" text-anchor="middle" class="radar-lbl">Model</text>
+                <text x="160" y="93" text-anchor="start" class="radar-lbl">Think</text>
+                <text x="90" y="172" text-anchor="middle" class="radar-lbl">Plan</text>
+                <text x="20" y="93" text-anchor="end" class="radar-lbl">Agents</text>
+              </svg>
+            </div>
+            <p class="atlas-bio-roast" data-animal-roast>You skip the ceremony, ship straight from prompt to code, and somehow stay unbothered while builds run.</p>
+            <div class="trait-bars" data-trait-bars>
+              <div class="trait-bar-row"><span><em>Model tier</em><strong data-score-tier>Mid</strong></span><div class="trait-track"><div class="trait-fill" data-fill-tier style="width:52%;background:#82e7cf;"></div></div></div>
+              <div class="trait-bar-row"><span><em>Thinking</em><strong data-score-think>Light</strong></span><div class="trait-track"><div class="trait-fill" data-fill-think style="width:34%;background:#82e7cf;"></div></div></div>
+              <div class="trait-bar-row"><span><em>Planning</em><strong data-score-plan>Minimal</strong></span><div class="trait-track"><div class="trait-fill" data-fill-plan style="width:24%;background:#82e7cf;"></div></div></div>
+              <div class="trait-bar-row"><span><em>Sub-agents</em><strong data-score-agents>Solo</strong></span><div class="trait-track"><div class="trait-fill" data-fill-agents style="width:14%;background:#82e7cf;"></div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="atlas-specimen-bar" role="tablist" aria-label="Coding animal specimens" data-animal-tabs>
+          <button class="specimen-disc" type="button" role="tab" aria-selected="true" data-animal-tab="capybara" style="--ac:#82e7cf;" title="Capybara"><img src="./assets/animals/capybara.webp" alt="Capybara" width="520" height="461" loading="lazy" decoding="async"></button>
+          <button class="specimen-disc" type="button" role="tab" aria-selected="false" data-animal-tab="owl" style="--ac:#ffd477;" title="Barn Owl"><img src="./assets/animals/owl.webp" alt="Barn Owl" width="520" height="271" loading="lazy" decoding="async"></button>
+          <button class="specimen-disc" type="button" role="tab" aria-selected="false" data-animal-tab="beaver" style="--ac:#f2b86e;" title="Beaver"><img src="./assets/animals/beaver.webp" alt="Beaver" width="520" height="275" loading="lazy" decoding="async"></button>
+          <button class="specimen-disc" type="button" role="tab" aria-selected="false" data-animal-tab="wolf_pack" style="--ac:#a8bfff;" title="Wolf Pack"><img src="./assets/animals/wolf_pack.webp" alt="Wolf Pack" width="520" height="180" loading="lazy" decoding="async"></button>
+          <button class="specimen-disc" type="button" role="tab" aria-selected="false" data-animal-tab="ant_colony" style="--ac:#ff9b7a;" title="Ant Colony"><img src="./assets/animals/ant_colony.webp" alt="Ant Colony" width="520" height="360" loading="lazy" decoding="async"></button>
+          <button class="specimen-disc" type="button" role="tab" aria-selected="false" data-animal-tab="honey_badger" style="--ac:#ff6b57;" title="Honey Badger"><img src="./assets/animals/honey_badger.webp" alt="Honey Badger" width="520" height="340" loading="lazy" decoding="async"></button>
+        </div>
+      </section>
+
+      <section class="canopy-stage" aria-label="Interactive AI Recap preview">
+        <div class="stage-tri">
+          <div class="key-cluster-left">
+            <div class="go-ahead-tag">
+              <span class="go-ahead-sq" aria-hidden="true"></span>
+              <span>Press or hold carved keys</span>
+            </div>
+            <div class="key-pair">
+              <div class="key-labeled">
+                <button class="poly-key poly-key--moss" type="button" data-poly-key data-action="prev" data-key="ArrowLeft" aria-label="Previous beat">
+                  <svg viewBox="0 0 68 64" aria-hidden="true">
+                    <polygon class="poly-base" points="14,16 54,16 64,28 60,54 48,62 20,62 8,54 4,28"/>
+                    <g class="poly-cap">
+                      <polygon class="poly-bevel-l" points="8,24 20,52 8,48 4,28"/>
+                      <polygon class="poly-bevel-r" points="60,24 64,28 60,48 48,52"/>
+                      <polygon class="poly-bevel-r" points="20,52 48,52 48,58 20,58"/>
+                      <polygon class="poly-top-a" points="16,8 52,8 34,26"/>
+                      <polygon class="poly-top-b" points="52,8 60,24 48,46 34,26"/>
+                      <polygon class="poly-top-c" points="16,8 34,26 20,46 8,24"/>
+                      <polygon class="poly-top-b" points="34,26 48,46 20,46"/>
+                      <polygon class="poly-glint" points="16,8 52,8 34,26" fill="#ffffff"/>
+                    </g>
+                  </svg>
+                  <span class="poly-key-glyph">&larr;</span>
+                </button>
+                <span class="key-micro">Prev beat</span>
+              </div>
+              <div class="key-labeled">
+                <button class="poly-key poly-key--moss" type="button" data-poly-key data-action="next" data-key="ArrowRight" aria-label="Next beat">
+                  <svg viewBox="0 0 68 64" aria-hidden="true">
+                    <polygon class="poly-base" points="14,16 54,16 64,28 60,54 48,62 20,62 8,54 4,28"/>
+                    <g class="poly-cap">
+                      <polygon class="poly-bevel-l" points="8,24 20,52 8,48 4,28"/>
+                      <polygon class="poly-bevel-r" points="60,24 64,28 60,48 48,52"/>
+                      <polygon class="poly-bevel-r" points="20,52 48,52 48,58 20,58"/>
+                      <polygon class="poly-top-a" points="16,8 52,8 34,26"/>
+                      <polygon class="poly-top-b" points="52,8 60,24 48,46 34,26"/>
+                      <polygon class="poly-top-c" points="16,8 34,26 20,46 8,24"/>
+                      <polygon class="poly-top-b" points="34,26 48,46 20,46"/>
+                      <polygon class="poly-glint" points="16,8 52,8 34,26" fill="#ffffff"/>
+                    </g>
+                  </svg>
+                  <span class="poly-key-glyph">&rarr;</span>
+                </button>
+                <span class="key-micro">Next beat</span>
+              </div>
+            </div>
+            <div class="key-labeled">
+              <button class="poly-key poly-key--wide poly-key--moss" type="button" data-poly-key data-action="toggle" data-key="Space" aria-label="Space: pause or resume playback">
+                <svg viewBox="0 0 136 56" aria-hidden="true">
+                  <polygon class="poly-base" points="16,14 120,14 132,26 126,48 114,54 22,54 10,48 4,26"/>
+                  <g class="poly-cap">
+                    <polygon class="poly-bevel-l" points="8,22 22,46 10,44 4,26"/>
+                    <polygon class="poly-bevel-r" points="128,22 132,26 126,44 114,46"/>
+                    <polygon class="poly-bevel-r" points="22,46 114,46 114,52 22,52"/>
+                    <polygon class="poly-top-a" points="18,6 118,6 68,24"/>
+                    <polygon class="poly-top-b" points="118,6 128,22 114,42 68,24"/>
+                    <polygon class="poly-top-c" points="18,6 68,24 22,42 8,22"/>
+                    <polygon class="poly-top-b" points="68,24 114,42 22,42"/>
+                    <polygon class="poly-glint" points="18,6 118,6 68,24" fill="#ffffff"/>
+                  </g>
+                </svg>
+                <span class="poly-key-glyph poly-key-glyph--wide">SPACE</span>
+              </button>
+              <span class="key-micro" data-play-label>Playing / Press Space</span>
+            </div>
+          </div>
+
+          <div class="phone-slot">
+            <div class="phone-frame" data-phone>
+              <video
+                data-recap-video
+                src="./assets/sample-wolf.mp4"
+                poster="./assets/poster-beat01.webp"
+                width="540"
+                height="960"
+                playsinline
+                muted
+                loop
+                preload="none"
+                aria-label="Interactive 13-beat AI Recap sample preview"
+              ></video>
+              <div class="phone-pause-badge" aria-hidden="true">
+                <span class="phone-pause-pill">Paused / Press Space</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="key-cluster-right">
+            <div class="key-row-item">
+              <button class="poly-key poly-key--obsidian" type="button" data-poly-key data-action="mute" data-key="KeyM" aria-label="M: toggle sound">
+                <svg viewBox="0 0 68 64" aria-hidden="true">
+                  <polygon class="poly-base" points="14,16 54,16 64,28 60,54 48,62 20,62 8,54 4,28"/>
+                  <g class="poly-cap">
+                    <polygon class="poly-bevel-l" points="8,24 20,52 8,48 4,28"/>
+                    <polygon class="poly-bevel-r" points="60,24 64,28 60,48 48,52"/>
+                    <polygon class="poly-bevel-r" points="20,52 48,52 48,58 20,58"/>
+                    <polygon class="poly-top-a" points="16,8 52,8 34,26"/>
+                    <polygon class="poly-top-b" points="52,8 60,24 48,46 34,26"/>
+                    <polygon class="poly-top-c" points="16,8 34,26 20,46 8,24"/>
+                    <polygon class="poly-top-b" points="34,26 48,46 20,46"/>
+                    <polygon class="poly-glint" points="16,8 52,8 34,26" fill="#ffffff"/>
+                  </g>
+                </svg>
+                <span class="poly-key-glyph">M</span>
+              </button>
+              <span class="key-micro" data-sound-label>Sound off</span>
+            </div>
+            <div class="key-row-item">
+              <button class="poly-key poly-key--crystal" type="button" data-poly-key data-action="replay" data-key="KeyR" aria-label="R: replay recap from start">
+                <svg viewBox="0 0 68 64" aria-hidden="true">
+                  <polygon class="poly-base" points="14,16 54,16 64,28 60,54 48,62 20,62 8,54 4,28"/>
+                  <g class="poly-cap">
+                    <polygon class="poly-bevel-l" points="8,24 20,52 8,48 4,28"/>
+                    <polygon class="poly-bevel-r" points="60,24 64,28 60,48 48,52"/>
+                    <polygon class="poly-bevel-r" points="20,52 48,52 48,58 20,58"/>
+                    <polygon class="poly-top-a" points="16,8 52,8 34,26"/>
+                    <polygon class="poly-top-b" points="52,8 60,24 48,46 34,26"/>
+                    <polygon class="poly-top-c" points="16,8 34,26 20,46 8,24"/>
+                    <polygon class="poly-top-b" points="34,26 48,46 20,46"/>
+                    <polygon class="poly-glint" points="16,8 52,8 34,26" fill="#ffffff"/>
+                  </g>
+                </svg>
+                <span class="poly-key-glyph">R</span>
+              </button>
+              <span class="key-micro">Replay recap</span>
+            </div>
+            <div class="key-row-item">
+              <button class="poly-key poly-key--obsidian" type="button" data-poly-key data-action="sky" data-key="KeyT" aria-label="T: cycle sky lighting mode">
+                <svg viewBox="0 0 68 64" aria-hidden="true">
+                  <polygon class="poly-base" points="14,16 54,16 64,28 60,54 48,62 20,62 8,54 4,28"/>
+                  <g class="poly-cap">
+                    <polygon class="poly-bevel-l" points="8,24 20,52 8,48 4,28"/>
+                    <polygon class="poly-bevel-r" points="60,24 64,28 60,48 48,52"/>
+                    <polygon class="poly-bevel-r" points="20,52 48,52 48,58 20,58"/>
+                    <polygon class="poly-top-a" points="16,8 52,8 34,26"/>
+                    <polygon class="poly-top-b" points="52,8 60,24 48,46 34,26"/>
+                    <polygon class="poly-top-c" points="16,8 34,26 20,46 8,24"/>
+                    <polygon class="poly-top-b" points="34,26 48,46 20,46"/>
+                    <polygon class="poly-glint" points="16,8 52,8 34,26" fill="#ffffff"/>
+                  </g>
+                </svg>
+                <span class="poly-key-glyph">T</span>
+              </button>
+              <span class="key-micro" data-sky-key-label>Live weather</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-meta-bar">
+          <div class="stage-meta-head">
+            <span class="stage-meta-title" data-beat-heading>01 / 13 The seed</span>
+            <span class="stage-meta-time" data-time-readout>00:00 / 00:53</span>
+          </div>
+          <div class="beat-rail" id="beat-rail" role="group" aria-label="Recap beats"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: FAQ (plain semantic disclosures, all collapsed by default) -->
+      <section class="story-section story-section--faq" id="faq" aria-labelledby="faq-title">
+        <div class="section-head">
+          <h2 class="section-title" id="faq-title">FAQ</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Does anything leave my machine?</summary>
+            <div class="faq-body"><p><strong>Built locally, zero uploads.</strong> The skill scans your local coding logs and git history in read-only mode on your own computer. Nothing is uploaded, tracked, or sent to any server.</p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Which coding tools are supported?</summary>
+            <div class="faq-body"><p>Claude Code, Codex, OpenCode, Antigravity, Gemini CLI, Cursor, Kimi, Qwen, Windsurf, Cline, Roo, Aider, and DeepSeek CLI, plus local git history and paginated GitHub or GitLab PR and MR lookups.</p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Will it edit or delete my repositories or logs?</summary>
+            <div class="faq-body"><p>No. Every log folder and git repository is read without changing anything. It only writes your new recap output folder.</p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What files do I get when it finishes?</summary>
+            <div class="faq-body"><p>Separate offline single-language HTML players (English and Indonesian), matching vertical 1080x1920 MP4 videos (53 seconds at 30 fps), and 13 shareable beat cards and clips.</p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Do I need an account, API key, or cloud GPU?</summary>
+            <div class="faq-body"><p>No accounts, no extra API keys, and no cloud rendering. Everything computes and renders directly on your machine.</p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How is the API cost estimate calculated?</summary>
+            <div class="faq-body"><p>Token totals are priced against 2026 short-context API rates across 35 models. It is labeled as an API-equivalent estimate since actual subscription bills can differ.</p></div>
+          </details>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <span>Created by <a href="https://www.linkedin.com/in/okzapradhana" target="_blank" rel="noopener noreferrer">Mahendra <strong>Okza</strong> Pradhana</a></span>
+    <div class="footer-links">
+      <span>Geist OFL</span>
+      <span>LobeHub MIT</span>
+    </div>
+  </footer>
+</div>
+
+<script src="./app.js" defer></script>
+</body>
+</html>

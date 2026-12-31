@@ -5,3 +5,4 @@ __pycache__/
 .ai-recap-*/
 /my-recap*/
 /metrics.json
+.wrangler/

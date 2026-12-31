@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    name: Lint & Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check Python syntax (skill and site scripts)
+        run: |
+          python3 -m compileall -q skills/ai-recap
+          python3 -m py_compile site/dev-server.py site/scripts/check_site.py
+
+      - name: Lint JavaScript syntax
+        run: node --check site/public/app.js
+
+      - name: Validate static site config, HTML, and assets
+        run: python3 site/scripts/check_site.py
+
+      - name: Dry-run Cloudflare Workers deployment
+        working-directory: site
+        run: npx --yes wrangler@4 deploy --dry-run
