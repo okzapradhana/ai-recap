@@ -1,0 +1,326 @@
+namespace breeze
+
+fn cue(i:i64,a:i64,b:i64) -> f64 {
+    let u=(i-a).to_f64()/(b-a).to_f64()
+    if u<=0.0 {return 0.0}
+    if u>=1.0 {return 1.0}
+    u*u*(3.0-2.0*u)
+}
+
+fn lift(i:i64,a:i64) -> f64 {
+    cue(i,a,a+10)-cue(i,a+28,a+40)
+}
+
+fn pulse(i:i64,a:i64,peak:i64,end:i64) -> f64 {
+    cue(i,a,peak)-cue(i,peak,end)
+}
+
+fn hold_cue(i:i64,a:i64,b:i64,c:i64,d:i64) -> f64 {
+    cue(i,a,b)-cue(i,c,d)
+}
+
+// Capybara: slow, serene breathing wave (repeated smooth swells)
+fn capy_breath_cue(i:i64) -> f64 {
+    pulse(i,56,84,112)
+    +1.15*pulse(i,112,142,172)
+    +1.10*pulse(i,172,202,232)
+    +0.95*pulse(i,232,262,292)
+    +0.90*pulse(i,292,322,352)
+    +0.85*pulse(i,352,374,396)
+}
+
+// Capybara: crisp ear-twitch targets at spotlight and Fox greeting
+fn capy_ear_target(i:i64) -> f64 {
+    1.10*pulse(i,124,129,136)
+    +0.95*pulse(i,160,165,172)
+    +0.85*pulse(i,234,239,246)
+    +0.70*pulse(i,318,323,330)
+}
+
+// Capybara: slow, heavy sleepy blinks (long peaceful eye closures)
+fn capy_blink_cue(i:i64) -> f64 {
+    hold_cue(i,134,142,154,164)
+    +0.92*hold_cue(i,210,217,225,233)
+    +0.90*hold_cue(i,304,311,319,327)
+}
+
+// Barn Owl: wing unfold envelope (arrival glide, Beat 11 spotlight spread, Fox greeting flourish)
+fn owl_spread_target(i:i64) -> f64 {
+    0.85*hold_cue(i,60,72,102,114)
+    +1.05*hold_cue(i,118,130,178,192)
+    +0.72*hold_cue(i,220,232,256,268)
+}
+
+// Barn Owl: rhythmic wingbeats during glide, Beat 11 showcase, and greeting
+fn owl_flap_target(i:i64) -> f64 {
+    0.85*pulse(i,64,73,82)
+    +0.90*pulse(i,82,91,100)
+    +0.55*pulse(i,100,107,114)
+    +1.15*pulse(i,124,133,143)
+    +1.20*pulse(i,144,153,163)
+    +1.05*pulse(i,164,173,183)
+    +0.75*pulse(i,226,234,242)
+    +0.60*pulse(i,243,250,258)
+}
+
+// Barn Owl: curved smiling eyes during peak wing display & friendly Fox greeting
+fn owl_smile_cue(i:i64) -> f64 {
+    hold_cue(i,128,138,176,188)
+    +0.95*hold_cue(i,226,236,266,278)
+}
+
+// Beaver: quick wood-gnaw head-nod bursts at Beat 11 entry + friendly greeting nods
+fn beaver_gnaw_target(i:i64) -> f64 {
+    1.15*pulse(i,119,122,126)
+    +1.15*pulse(i,126,129,133)
+    +1.20*pulse(i,133,136,140)
+    +1.15*pulse(i,140,143,147)
+    +1.05*pulse(i,147,150,154)
+    +0.75*pulse(i,228,233,238)
+    +0.70*pulse(i,239,244,249)
+}
+
+// Beaver: flat paddle-tail windup high (+1.2) then sharp downward slap (-0.55)
+fn beaver_slap_target(i:i64) -> f64 {
+    1.22*pulse(i,148,160,164)
+    - 0.62*pulse(i,163,167,175)
+    +0.70*pulse(i,232,240,244)
+    - 0.35*pulse(i,243,247,254)
+}
+
+// Beaver: upward body hop recoil triggered right as the paddle tail slaps the root
+fn beaver_bounce_target(i:i64) -> f64 {
+    1.15*pulse(i,165,171,182)
+    +0.55*pulse(i,245,250,259)
+}
+
+// Wolf pack: staggered skyward chorus howl targets for Alpha + 3 packmates
+fn wolf_howl_target(i:i64, start:i64, end:i64) -> f64 {
+    hold_cue(i,start,start+14,end-14,end)
+    +0.42*hold_cue(i,228,238,254,264)
+}
+
+// Output columns (390 rows, local frames 0..389):
+//  0: walk          - moss-root progression
+//  1: paw           - honey badger / ant paw raise & greeting wave
+//  2: tail          - honey badger high tail spring lag
+//  3: fox           - staggered reply for Fox
+//  4: koala         - staggered reply for Koala
+//  5: monkey        - staggered reply for Monkey
+//  6: lunge         - honey badger forward lunge-stomp
+//  7: shake         - honey badger harmonic head-shake
+//  8: capy_breath   - capybara calm breathing bob
+//  9: capy_yuzu     - capybara yuzu secondary spring lag & wobble
+// 10: capy_ear      - capybara spring-damped ear twitch
+// 11: capy_blink    - capybara slow sleepy blink
+// 12: owl_spread    - barn owl spring-damped wing unfold
+// 13: owl_flap      - barn owl spring-driven wingbeats
+// 14: owl_smile     - barn owl curved smiling eye cue
+// 15: beaver_gnaw   - beaver rapid wood-gnaw head-nod spring
+// 16: beaver_slap   - beaver paddle-tail windup & slap spring
+// 17: beaver_bounce - beaver body recoil bounce after tail slap
+// 18: wolf_alpha    - wolf pack alpha skyward chorus howl spring
+// 19: wolf_pack1    - wolf packmate 1 staggered chorus howl spring
+// 20: wolf_pack2    - wolf packmate 2 staggered chorus howl spring
+// 21: wolf_pack3    - wolf packmate 3 staggered chorus howl spring
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    loop (
+        i:i64=0,
+        paw:f64=0.0, vpaw:f64=0.0,
+        tail:f64=0.0, vtail:f64=0.0,
+        lunge:f64=0.0, vlunge:f64=0.0,
+        shake:f64=0.0, vshake:f64=0.0,
+        cyuzu:f64=0.0, vcyuzu:f64=0.0,
+        cear:f64=0.0, vcear:f64=0.0,
+        ospr:f64=0.0, vospr:f64=0.0,
+        oflap:f64=0.0, voflap:f64=0.0,
+        bgnaw:f64=0.0, vbgnaw:f64=0.0,
+        bslap:f64=0.0, vbslap:f64=0.0,
+        bbnc:f64=0.0, vbbnc:f64=0.0,
+        wa:f64=0.0, vwa:f64=0.0,
+        w1:f64=0.0, vw1:f64=0.0,
+        w2:f64=0.0, vw2:f64=0.0,
+        w3:f64=0.0, vw3:f64=0.0
+    ) {
+        if i==390 {break}
+        // Approach to Beat 11 spotlight stage (f=62..118), hold for signature move,
+        // then advance along the root to greet the Fox (f=182..224).
+        let walk=0.66*cue(i,62,118)+0.34*cue(i,182,224)
+        let prev_walk=0.66*cue(i-1,62,118)+0.34*cue(i-1,182,224)
+        let walk_vel=(walk-prev_walk)*42.0
+
+        // --- Honey Badger & Ant channels (cols 1..7, unchanged) ---
+        let lunge_target=1.15*pulse(i,120,134,158)+0.45*pulse(i,160,170,186)
+        let nl_v=vlunge*0.60+(lunge_target-lunge)*0.34
+        let nl_x=lunge+nl_v
+
+        let paw_target=0.95*pulse(i,124,142,178)+lift(i,222)+0.78*lift(i,286)+0.65*lift(i,338)
+        let np_v=vpaw*0.64+(paw_target-paw)*0.24
+        let np_x=paw+np_v
+
+        let tail_target=0.75*nl_x+0.85*np_x
+        let nt_v=vtail*0.72+(tail_target-tail)*0.16
+        let nt_x=tail+nt_v
+
+        let kick=if i==138 { 0.85 } else if i==152 { -0.65 } else if i==166 { 0.35 } else { 0.0 }
+        let ns_v=vshake*0.80+(-shake)*0.52+kick
+        let ns_x=shake+ns_v
+
+        // --- Capybara channels (cols 8..11) ---
+        let cbreath=capy_breath_cue(i)
+        let yuzu_kick=if i==132 { 0.42 } else if i==156 { -0.34 } else if i==230 { 0.32 } else { 0.0 }
+        let yuzu_target=0.85*cbreath+0.65*walk_vel+0.40*pulse(i,126,144,168)
+        let ncy_v=vcyuzu*0.84+(yuzu_target-cyuzu)*0.12+yuzu_kick
+        let ncy_x=cyuzu+ncy_v
+
+        let cear_t=capy_ear_target(i)
+        let nce_v=vcear*0.58+(cear_t-cear)*0.38
+        let nce_x=cear+nce_v
+        let cblink=capy_blink_cue(i)
+
+        // --- Barn Owl channels (cols 12..14) ---
+        let ospr_t=owl_spread_target(i)
+        let nos_v=vospr*0.68+(ospr_t-ospr)*0.22
+        let nos_x=ospr+nos_v
+
+        let oflap_t=owl_flap_target(i)
+        let nof_v=voflap*0.66+(oflap_t-oflap)*0.30
+        let nof_x=oflap+nof_v
+        let osmile=owl_smile_cue(i)
+
+        // --- Beaver channels (cols 15..17) ---
+        let bgnaw_t=beaver_gnaw_target(i)
+        let nbg_v=vbgnaw*0.50+(bgnaw_t-bgnaw)*0.46
+        let nbg_x=bgnaw+nbg_v
+
+        let bslap_t=beaver_slap_target(i)
+        let nbs_v=vbslap*0.62+(bslap_t-bslap)*0.36
+        let nbs_x=bslap+nbs_v
+
+        let bbnc_t=beaver_bounce_target(i)
+        let nbb_v=vbbnc*0.68+(bbnc_t-bbnc)*0.28
+        let nbb_x=bbnc+nbb_v
+
+        // --- Wolf Pack staggered chorus howl channels (cols 18..21) ---
+        let wa_t=wolf_howl_target(i,120,184)
+        let nwa_v=vwa*0.72+(wa_t-wa)*0.18
+        let nwa_x=wa+nwa_v
+
+        let w1_t=wolf_howl_target(i,130,188)
+        let nw1_v=vw1*0.72+(w1_t-w1)*0.18
+        let nw1_x=w1+nw1_v
+
+        let w2_t=wolf_howl_target(i,138,192)
+        let nw2_v=vw2*0.72+(w2_t-w2)*0.18
+        let nw2_x=w2+nw2_v
+
+        let w3_t=wolf_howl_target(i,146,196)
+        let nw3_v=vw3*0.72+(w3_t-w3)*0.18
+        let nw3_x=w3+nw3_v
+
+        let s=std.text.show(walk)
+        s.push(" ")
+        s.push(std.text.show(np_x))
+        s.push(" ")
+        s.push(std.text.show(nt_x))
+        s.push(" ")
+        s.push(std.text.show(lift(i,243)))
+        s.push(" ")
+        s.push(std.text.show(lift(i,271)))
+        s.push(" ")
+        s.push(std.text.show(lift(i,299)))
+        s.push(" ")
+        s.push(std.text.show(nl_x))
+        s.push(" ")
+        s.push(std.text.show(ns_x))
+        s.push(" ")
+        s.push(std.text.show(cbreath))
+        s.push(" ")
+        s.push(std.text.show(ncy_x))
+        s.push(" ")
+        s.push(std.text.show(nce_x))
+        s.push(" ")
+        s.push(std.text.show(cblink))
+        s.push(" ")
+        s.push(std.text.show(nos_x))
+        s.push(" ")
+        s.push(std.text.show(nof_x))
+        s.push(" ")
+        s.push(std.text.show(osmile))
+        s.push(" ")
+        s.push(std.text.show(nbg_x))
+        s.push(" ")
+        s.push(std.text.show(nbs_x))
+        s.push(" ")
+        s.push(std.text.show(nbb_x))
+        s.push(" ")
+        s.push(std.text.show(nwa_x))
+        s.push(" ")
+        s.push(std.text.show(nw1_x))
+        s.push(" ")
+        s.push(std.text.show(nw2_x))
+        s.push(" ")
+        s.push(std.text.show(nw3_x))
+        s.push("\n")
+        std.sys.Stdio.write_out(s)?
+        continue(
+            i+1,
+            np_x, np_v,
+            nt_x, nt_v,
+            nl_x, nl_v,
+            ns_x, ns_v,
+            ncy_x, ncy_v,
+            nce_x, nce_v,
+            nos_x, nos_v,
+            nof_x, nof_v,
+            nbg_x, nbg_v,
+            nbs_x, nbs_v,
+            nbb_x, nbb_v,
+            nwa_x, nwa_v,
+            nw1_x, nw1_v,
+            nw2_x, nw2_v,
+            nw3_x, nw3_v
+        )
+    }
+}
+
+test "replies stagger" {
+    assert lift(254,243)==1.0
+    assert lift(254,271)==0.0
+    assert lift(284,299)==0.0
+}
+
+test "lunge cues at beat 11" {
+    assert pulse(119,120,134,158)==0.0
+    assert pulse(134,120,134,158)==1.0
+    assert pulse(158,120,134,158)==0.0
+}
+
+test "capybara calm breath and sleepy blink" {
+    assert capy_breath_cue(142) > 1.1
+    assert capy_ear_target(129) > 1.0
+    assert capy_blink_cue(148) == 1.0
+    assert capy_blink_cue(133) == 0.0
+}
+
+test "owl wing spread flap and smile" {
+    assert owl_spread_target(150) > 1.0
+    assert owl_flap_target(153) > 1.1
+    assert owl_smile_cue(150) == 1.0
+    assert owl_smile_cue(120) == 0.0
+}
+
+test "beaver gnaw before tail slap and bounce" {
+    assert beaver_gnaw_target(136) > 1.1
+    assert beaver_slap_target(160) > 1.1
+    assert beaver_slap_target(167) < -0.5
+    assert beaver_bounce_target(171) > 1.0
+}
+
+test "wolf pack chorus howl staggers cleanly" {
+    assert wolf_howl_target(128,120,184) > 0.5
+    assert wolf_howl_target(128,130,188) == 0.0
+    assert wolf_howl_target(137,130,188) == 0.5
+    assert wolf_howl_target(136,138,192) == 0.0
+    assert wolf_howl_target(160,146,196) == 1.0
+}

@@ -1,0 +1,21 @@
+namespace breeze
+
+fn spring(x:f64,v:f64) -> f64 {
+    v*0.49 + (1.0-x)*0.32
+}
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    loop (i:i64=0,x:f64=0.0,v:f64=0.0,y:f64=0.0,w:f64=0.0) {
+        if i==125 {break}
+        let speed=spring(x,v)
+        let bend=w*0.76+(x-y)*0.135
+        let s=std.text.show(x)
+        s.push(" ")
+        s.push(std.text.show(y))
+        s.push("\n")
+        std.sys.Stdio.write_out(s)?
+        continue(i+1,x+speed,speed,y+bend,bend)
+    }
+}
+test "settled bloom" {
+    assert spring(1.0,0.0)==0.0
+}

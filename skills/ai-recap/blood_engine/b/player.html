@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>My 2026 AI Recap</title>
+<style>
+@font-face{font-family:Geist;src:url(Geist-Variable.woff2)}
+*{box-sizing:border-box}
+body{margin:0;background:#090912;color:#fff9f1;display:grid;place-items:center;height:100dvh;font:15px Geist,sans-serif;font-variant-numeric:tabular-nums}
+video{display:block;height:min(calc(100dvh - 60px),177.777vw);max-width:100vw;cursor:pointer;margin:auto}
+nav,header,footer,.actions,.row{display:flex;justify-content:space-between;align-items:center;gap:6px}
+nav{height:58px;padding:0 6px}
+button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button{border:0;background:none;padding:10px;border-radius:12px}
+button:hover,a:hover{color:#ffca75}
+:focus-visible{outline:3px solid #73ddce;outline-offset:1px}
+#share,#save{background:#ffe4ab;color:#261b19;font-weight:650;padding-inline:18px}
+dialog{width:min(462px,96vw);max-height:96dvh;background:#1d1b30;color:inherit;border:1px solid #ffffff30;border-radius:24px;padding:21px;box-shadow:0 24px 80px #0008}
+dialog::backdrop{background:#080716b8;backdrop-filter:blur(12px)}
+h1{font-size:24px;margin:0;letter-spacing:-.7px}
+h2,label{font-size:14px;font-weight:540;margin:14px 0 7px;display:block}
+p{font-size:14px;color:#d1cee2;margin:7px 0 12px;line-height:1.42}
+#choices{display:flex;overflow:auto;gap:8px;padding:4px 3px}
+#choices button{flex:0 0 31%;padding:4px;background:#2d2943;border:2px solid transparent;font-size:13px;line-height:24px}
+#choices button[aria-pressed=true]{border-color:#ffdb96;background:#483546;color:#ffdb96}
+img{display:block;width:100%;aspect-ratio:9/13;object-fit:cover;object-position:top;border-radius:7px}
+select,textarea{width:100%;border:1px solid #ffffff30;background:#151426;color:inherit;font:inherit;border-radius:10px;padding:10px}
+textarea{resize:vertical;font-size:14px;line-height:1.4}
+.actions{margin-top:10px}
+.actions button{flex:1;background:#403957;font-weight:550}
+.row label{margin:0}
+.row button{font-size:14px;color:#ffe4ab}
+footer{flex-wrap:wrap;font-size:14px}
+a{color:#99ebdb;text-underline-offset:4px}
+#notice{min-height:20px;color:#ffe4ab;margin-bottom:0}
+#tip{position:absolute;z-index:1;left:5%;right:5%;bottom:32%;background:#29213aef;padding:9px 10px;text-align:center;font-size:14px;border-radius:9px;pointer-events:none}
+main{position:relative;width:min(100vw,calc((100dvh - 107px)*.5625));margin:auto}
+video{width:100%;height:auto;aspect-ratio:9/16;touch-action:manipulation;user-select:none}
+nav{height:53px;gap:1px}
+nav button{padding:9px 6px}
+#share{padding:8px 15px}
+#actions{justify-content:center;gap:15px}
+#actions button{color:#ffdc93}
+dialog{width:min(500px,96vw);padding:18px}
+#choices{display:grid;grid-template-columns:repeat(4,1fr);max-height:41dvh;gap:4px}
+#choices button{font-size:12px;line-height:16px;min-width:0;overflow-wrap:anywhere}
+#choices img{height:min(8dvh,78px);object-position:50% 34%}
+#detail{font-variant-numeric:tabular-nums}
+#chart{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin:14px 0}
+#chart button{background:#332e4a;font-size:14px}
+#chart button[aria-pressed=true]{background:#7ae3ce;color:#131125}
+#chart button{grid-column:span 6}
+#chart .month{grid-column:span 3}
+#chart .day{grid-column:span 1;padding:7px 0;font-size:12px;border-radius:5px}
+#chart .scales{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+#chart svg{grid-column:span 12;width:170px;margin:auto}
+#chart .legend{overflow-wrap:anywhere;grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:6px}
+#chart .legend span{min-width:72px;text-align:right}
+#all{display:flex;justify-content:center}
+#all button{font-size:13px;padding:6px;margin:2px;border-radius:5px}
+#all button[aria-current=true]{color:#101327;background:#ffdd92}
+#all button:not([aria-current=true]){color:#aaa7bf}
+#controls{height:48px}
+#shareAgain{background:#473753;padding-inline:15px}
+@media(max-width:420px),(max-height:770px){nav button,#share{font-size:13px;padding:8px 6px}dialog{padding:12px}#all button{font-size:12px;padding:5px;margin:1px}footer{font-size:13px}}
+@media(max-width:334px),(max-height:650px){nav button,#share{font-size:12px;padding:5px 3px}#all button{padding:3px;font-size:11px}#choices{grid-template-columns:repeat(3,1fr)}}
+#review[hidden]{display:none}#review{color:#ffda8c;line-height:1.45}
+button:disabled,footer[inert]{opacity:.4;cursor:default}
+#choices img{object-fit:contain;background:#151426}
+</style>
+<main>
+<nav id="controls"><button id="play">Pause</button><button id="sound">Sound off</button><button id="lang">ID</button><button id="again">Replay</button><button id="share">Share</button></nav>
+<div id="tip" hidden></div>
+<video playsinline autoplay muted aria-label="AI Recap 2026"></video>
+<nav id="actions"></nav>
+</main>
+<dialog id="sharing" aria-labelledby="title">
+<header><h1 id="title">Share your recap</h1><button id="close">Close</button></header>
+<p id="intro"></p><div id="choices"></div>
+<label id="filelabel" for="format">File</label>
+<select id="format"><option value="png">Image</option><option value="clip">Clip</option><option value="full">Full</option></select>
+<label id="review" hidden><input type="checkbox" id="checked"> <span id="consent"></span></label>
+<div class="actions"><button id="save">Save file</button><button id="native">Share file…</button></div>
+<div class="row"><label id="caplabel" for="caption">Caption</label><button id="copy">Copy caption</button></div>
+<textarea id="caption" rows="3" spellcheck="false"></textarea>
+<p id="help"></p>
+<footer>
+<a href="https://www.linkedin.com/feed/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+<a href="https://x.com/compose/post" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+<a href="https://www.threads.com/" target="_blank" rel="noopener noreferrer">Threads</a>
+<a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+</footer>
+<p id="notice" role="status"></p>
+</dialog>
+<dialog id="detail"><header><h1 id="detailTitle"></h1><button id="back">Close</button></header><div id="chart"></div><p id="stat" role="status"></p></dialog>
+<!--DATA-->
+<script>
+const $=id=>document.getElementById(id),v=document.querySelector('video'),dialog=$('sharing'),details=$('detail')
+const format=$('format'),caption=$('caption'),note=$('notice'),cache=new Map(),urls=new Map()
+const key=k=>language+'-'+String(k+1).padStart(2,'0')
+const langs=Object.keys(story.names)
+let language=langs[0],current,selected=0,resume=false,active=-1,changing=false,held=false,prior,down,holdTimer
+document.documentElement.lang=language;document.title=language==='en'?'My 2026 AI Recap':'Recap AI 2026-ku'
+if(langs.length<2)$('lang').hidden=true
+const L=(a,b)=>language==='en'?a:b
+const full=()=> 'recap-'+language+'.mp4'
+function decode(s){
+ if(Uint8Array.fromBase64)return Uint8Array.fromBase64(s)
+ const raw=atob(s),bytes=new Uint8Array(raw.length)
+ for(let i=0;i<bytes.length;i++)bytes[i]=raw.charCodeAt(i)
+ return bytes
+}
+function file(name){
+ if(cache.has(name))return cache.get(name)
+ const recipe=story.recipes[name]
+ const parts=recipe?recipe.map(p=>typeof p==='string'?decode(p):file(full()).slice(p[0],p[0]+p[1])):Array.from(document.querySelectorAll('[data-asset="'+name+'"]'),el=>{const b=decode(el.textContent);el.remove();return b})
+ if(!parts.length)throw Error('Missing '+name)
+ const f=new File(parts,name,{type:name.endsWith('.png')?'image/png':'video/mp4'})
+ cache.set(name,f);return f
+}
+function url(name){if(!urls.has(name))urls.set(name,URL.createObjectURL(file(name)));return urls.get(name)}
+const beat=()=>Math.max(0,Math.min(12,story.starts.findLastIndex(t=>t<=v.currentTime*30+.00001)))
+function runVideo(){return v.play().catch(e=>{if(e.name!=='AbortError')controls()})}
+function seek(k){
+ k=Math.max(0,Math.min(12,k));const play=!v.paused
+ v.currentTime=story.starts[k]/30
+ if(play)runVideo()
+ update()
+}
+function replay(){v.currentTime=0;runVideo()}
+function toggle(){if(v.ended)replay();else if(v.paused)runVideo();else v.pause()}
+function controls(){
+ $('play').textContent=v.paused?L('Play','Putar'):L('Pause','Jeda')
+ $('sound').textContent=v.muted?L('Sound off','Suara mati'):L('Sound on','Suara aktif')
+ $('lang').textContent=L('ID','EN');$('again').textContent=L('Replay','Ulang');$('share').textContent=L('Share','Bagikan')
+}
+function btn(parent,text,fn,id){
+ const b=document.createElement('button');b.textContent=text;b.onclick=fn;if(id)b.id=id;parent.append(b);return b
+}
+function update(){
+ if(changing)return
+ const k=beat()
+ if(active===k)return
+ active=k;$('tip').hidden=true;const bar=$('actions');bar.replaceChildren()
+ if(k===12){btn(bar,L('Share recap','Bagikan'),openShare,'shareAgain');btn(bar,L('Replay','Putar ulang'),replay,'replayEnd')}
+ else if(k===11)btn(bar,L('Replay with sound','Ulang dengan suara'),()=>{v.muted=false;seek(11);runVideo();controls()},'perform')
+ else if(k===10||k===2)btn(bar,k===2?L('Explore the calendar','Lihat kalender'):L('Compare tools and models','Bandingkan tool dan model'),showDetails,'explore')
+ else{
+  let all=document.createElement('div');all.id='all';bar.append(all)
+  story.names[language].forEach((name,j)=>{const b=btn(all,String(j+1),()=>seek(j));b.title=name;b.setAttribute('aria-label',name);b.setAttribute('aria-current',j===k)})
+ }
+}
+function switchLanguage(){
+ if(changing||langs.length<2)return
+ const run=!v.paused,at=v.currentTime
+ changing=true;v.autoplay=false;v.pause();language=L('id','en');document.documentElement.lang=language;document.title=L('My 2026 AI Recap','Recap AI 2026-ku')
+ v.addEventListener('loadedmetadata',()=>{v.currentTime=at;changing=false;active=-1;controls();update();if(run)runVideo();else v.pause()},{once:true})
+ v.src=url(full())
+}
+$('play').onclick=toggle;$('sound').onclick=()=>{v.muted=!v.muted;controls()};$('lang').onclick=switchLanguage
+$('again').onclick=replay;$('share').onclick=openShare
+v.onplay=v.onpause=controls;v.ontimeupdate=v.onseeked=update;v.onended=()=>{controls();update()}
+window.onkeydown=e=>{
+ if(dialog.open||details.open||changing)return
+ if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle()}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seek(beat()+(e.key==='ArrowLeft'?-1:1))}
+}
+function chartTarget(e){
+ const r=v.getBoundingClientRect(),x=(e.clientX-r.left)*1080/r.width,y=(e.clientY-r.top)*1920/r.height
+ if(active===2&&x>=72&&x<=1016&&y>=1490&&y<1658){
+  const n=Math.floor((x-72)/17.8)*7+Math.floor((y-1490)/24)-3
+  if(n>=0&&n<365)return n
+ }
+ if(active===10&&y>=1320&&y<1770)return 'cost'
+}
+function describeDay(n){
+ const locale=L('en-US','id-ID'), date=new Date(2026,0,n+1), row=story.calendar[n]
+ return date.toLocaleString(locale,{day:'numeric',month:'long'})+' / '+row.sessions.toLocaleString(locale)
+  +L(' sessions / ',' sesi / ')+row.hours.toLocaleString(locale)+L(' est. hours / ',' jam perk. / ')
+  +row.prompts.toLocaleString(locale)+L(' prompts',' prompt')
+}
+v.onpointermove=e=>{
+ const n=chartTarget(e)
+ $('tip').hidden=!Number.isInteger(n)
+ if(!$('tip').hidden)$('tip').textContent=describeDay(n)
+}
+v.onpointerleave=()=>$('tip').hidden=true
+v.oncontextmenu=e=>e.preventDefault()
+v.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return
+ v.setPointerCapture(e.pointerId);down=e.clientX;held=false;prior=!v.paused
+ holdTimer=setTimeout(()=>{held=true;v.pause()},245)
+}
+v.onpointerup=v.onpointercancel=e=>{
+ if(!e.isPrimary||down===undefined)return
+ clearTimeout(holdTimer)
+ if(held){if(prior)runVideo()}
+ else if(e.type==='pointerup'&&chartTarget(e)!==undefined){
+  const n=chartTarget(e);$('tip').hidden=true;showDetails()
+  if(Number.isInteger(n)){calendar(new Date(2026,0,n+1).getMonth());$('stat').textContent=describeDay(n)}
+ }
+ else if(e.type==='pointerup'){const r=v.getBoundingClientRect();seek(beat()+(down<r.left+r.width/2?-1:1))}
+ down=undefined
+}
+function openModal(d){resume=!v.paused;v.pause();d.showModal()}
+for(const d of [dialog,details])d.onclose=()=>{if(resume)runVideo()}
+$('close').onclick=()=>dialog.close();$('back').onclick=()=>details.close()
+function checkReview(){
+ const lock=!$('review').hidden&&!$('checked').checked
+ for(const id of ['native','save','copy'])$(id).disabled=lock
+
+}
+$('checked').onchange=checkReview
+function refresh(){
+ const whole=format.value==='full',code=key(selected)
+ for(const [j,b] of Array.from($('choices').children).entries())b.setAttribute('aria-pressed',String(!whole&&j===selected))
+ const secs=(story.starts[selected+1]-story.starts[selected])/30
+ format.options[0].text=L('Image ','Gambar ')+(selected+1)+' (PNG)'
+ format.options[1].text=L('Clip ','Klip ')+(selected+1)+' ('+secs+'s MP4)'
+ format.options[2].text=L('Full recap','Rekap lengkap')+' (53.0s MP4)'
+ current=file(whole?full():code+(format.value==='png'?'.png':'.mp4'))
+ if(caption.dataset.key!==(whole?'full':code))caption.value=story.caps[language][whole?12:selected]
+ caption.dataset.key=whole?'full':code
+ note.textContent=''
+ $('review').hidden=false
+ $('consent').textContent=L("I reviewed this export and its caption.","Aku sudah memeriksa berkas dan teks unggahan ini.")
+ $('checked').checked=false
+ checkReview()
+ const can=!!(navigator.share&&navigator.canShare?.({files:[current]}))
+ $('native').hidden=!can
+ $('help').textContent=(can?L('Choose an app or save the file. ','Pilih aplikasi atau simpan file. '):L('Save the file first. ','Simpan file dulu. '))+L('Open a platform, attach the file and paste your caption. Use the mobile app for Instagram Stories.','Buka platform, unggah file dan tempel caption. Untuk Instagram Stories, pakai aplikasi ponsel.')
+}
+function openShare(){
+ selected=beat();openModal(dialog)
+ for(const [id,a,b] of [['caplabel','Caption','Teks unggahan'],['title','Share your recap','Bagikan rekap'],['close','Close','Tutup'],['intro','Choose a beat or the full video.','Pilih momen atau video lengkap.'],['filelabel','File','Berkas'],['save','Save file','Simpan file'],['native','Share file…','Bagikan file…'],['copy','Copy caption','Salin caption']])$(id).textContent=L(a,b)
+ $('choices').replaceChildren()
+ story.names[language].forEach((name,j)=>{
+    const b=btn($('choices'),(j+1)+' '+name,()=>{selected=j;if(format.value==='full')format.value='png';refresh()})
+    const img=new Image();img.alt='';img.src=url(key(j)+'.png');b.prepend(img)
+ })
+ format.value='png';refresh()
+ $('choices').children[selected].scrollIntoView({block:'nearest'})
+}
+format.onchange=refresh
+$('save').onclick=()=>{
+ const a=document.createElement('a');a.href=url(current.name);a.download=current.name;document.body.append(a);a.click();a.remove()
+ note.textContent=L('Requested download of ','Permintaan unduhan ')+current.name
+}
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(caption.value);note.textContent=L('Caption copied.','Caption disalin.')}
+ catch{caption.focus();caption.select();note.textContent=L('Use Copy on your device.','Gunakan perintah Salin.')}
+}
+$('native').onclick=async()=>{
+ try{await navigator.share({files:[current]});note.textContent=L('Share sheet closed.','Menu ditutup.')}
+ catch(e){note.textContent=e.name==='AbortError'?L('Sharing cancelled.','Dibatalkan.'):L('Save and upload manually.','Simpan dan unggah manual.')}
+}
+function showDetails(){
+ openModal(details);$('back').textContent=L('Close','Tutup')
+ if(active===2)calendar(story.peak ? Number(story.peak.slice(5,7))-1 : 0);else costs(true)
+}
+function calendar(month){
+ const chart=$('chart');chart.replaceChildren()
+ $('detailTitle').textContent=L('2026 activity','Aktivitas 2026')
+ const locale=L('en-US','id-ID')
+ for(let j=0;j<12;j++){
+  const b=btn(chart,new Date(2026,j,1).toLocaleString(locale,{month:'short'}),()=>calendar(j))
+  b.className='month';b.setAttribute('aria-pressed',month===j)
+ }
+ const grid=document.createElement('div');grid.className='scales';chart.append(grid)
+ for(const day of L(['M','T','W','T','F','S','S'],['Sn','Sl','Rb','Km','Jm','Sb','Mg'])){const head=document.createElement('span');head.textContent=day;head.style.textAlign='center';grid.append(head)}
+
+ for(let n=0;n<365;n++){
+  const date=new Date(2026,0,n+1),row=story.calendar[n]
+  if(date.getMonth()!==month)continue
+  const label=describeDay(n)
+  const choose=()=>{$('stat').textContent=label}
+  const day=btn(grid,date.getDate(),choose);day.className='day';day.onmouseenter=day.onfocus=choose
+  day.setAttribute('aria-label',label)
+  if(row.in_longest_streak){day.style.background='#ffd477';day.style.color='#281a30'}else if(row.level)day.style.background=['','#225255','#216968','#36857b','#288372'][row.level]
+  if(date.getDate()===1)day.style.gridColumnStart=(date.getDay()+6)%7+1
+  if(date.getDate()===1||row.date===story.peak)choose()
+ }
+}
+function costs(models){
+ const cost=story.cost, rows=models?cost.by_model:cost.by_tool
+ const paid=rows.filter(row=>row.usd!==null)
+ const top=paid.length<=4?paid:[...paid.slice(0,3),{
+   name:L('Other priced models','Model bertarif lain'),
+   usd:paid.slice(3).reduce((sum,row)=>sum+row.usd,0)
+ }]
+ const total=top.reduce((sum,row)=>sum+row.usd,0)
+ const chart=$('chart');chart.replaceChildren();$('detailTitle').textContent=L('API estimate','Estimasi API')
+ for(const [j,label] of [L('By model','Per model'),L('By tool','Per tool')].entries())
+  btn(chart,label,()=>costs(j===0)).setAttribute('aria-pressed',(j===0)===models)
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg')
+ svg.setAttribute('viewBox','0 0 160 160');chart.append(svg)
+ const palette=['#ffd477','#82e7cf','#ff9aa6','#beafff']
+ const loc=L('en-US','id-ID')
+ const money=n=>n===null?L('Unpriced','Tanpa tarif'):'USD '+n.toLocaleString(loc,{maximumFractionDigits:2})
+ const inspect=row=>{$('stat').textContent=row.name+' / '+money(row.usd)
+   +(row.tokens===undefined?'':' / '+row.tokens.toLocaleString(loc)+L(' logged tokens',' token tercatat'))}
+ let angle=0
+ for(const [j,row] of top.entries()){
+  const ring=document.createElementNS(ns,'circle'),length=total ? 100*row.usd/total : 0
+  const span=Math.max(0,length-.4)
+  for(const [a,b] of Object.entries({cx:80,cy:80,r:64,fill:'none',stroke:palette[j],'stroke-width':18,pathLength:100,'stroke-dasharray':span+' '+(100-span),'stroke-dashoffset':-angle,transform:'rotate(-90 80 80)'}))ring.setAttribute(a,b)
+  svg.append(ring);angle+=length
+  ring.onclick=()=>inspect(row)
+ }
+ for(const [j,row] of rows.entries()){
+  const b=btn(chart,row.name,()=>inspect(row));b.className='legend'
+  b.style.color=j<3&&row.usd!==null?palette[j]:'inherit'
+  const span=document.createElement('span');span.textContent=money(row.usd);b.append(span)
+ }
+ const text=document.createElementNS(ns,'text')
+ for(const [a,b] of Object.entries({x:80,y:86,'text-anchor':'middle',fill:'white','font-size':16}))text.setAttribute(a,b)
+ text.textContent=money(cost.usd);svg.append(text)
+ const fmt=n=>n.toLocaleString(loc)
+ $('stat').textContent=L('API-rate comparison. ','Perbandingan tarif API. ')+fmt(cost.input)+' input / '+fmt(cost.output)+' output / '
+  +fmt(cost.cache_write)+L(' cache write / ',' cache tulis / ')+fmt(cost.cache_read)+L(' cache read. ',' cache baca. ')
+  +fmt(cost.priced)+L(' of ',' dari ')+fmt(cost.recorded)+L(' tokens priced.',' token memiliki tarif.')
+}
+v.src=url(full());controls();update()
+</script><!-- LobeHub icons-static-svg 1.107.0
+MIT License
+
+Copyright (c) 2023 LobeHub
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Geist
+Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+--></html>

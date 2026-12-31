@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Recap 2026"
+  short_description: "Create a local AI coding recap"
+  default_prompt: "Use $ai-recap to generate my 2026 AI coding recap."

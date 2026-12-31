@@ -1,0 +1,40 @@
+namespace breeze
+
+fn lift(i:i64, start:i64) -> f64 {
+    let u=(i-start).to_f64()/18.0
+    if u<=0.0 {return 0.0}
+    if u>=1.0 {return 1.0}
+    u*u*(3.0-2.0*u)
+}
+
+fn impulse(i:i64, start:i64) -> f64 {
+    lift(i,start)-lift(i,start+11)
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    loop (i:i64=0, a:f64=0.0,b:f64=0.0,c:f64=0.0, va:f64=0.0,vb:f64=0.0,vc:f64=0.0, x:f64=0.0,v:f64=0.0) {
+        if i==135 {break}
+        let gust=0.5*impulse(i,3)-0.6*impulse(i,24)+1.2*impulse(i,51)-0.4*impulse(i,88)
+        let speed=v*0.83+(gust-x)*0.065
+        let da=va*0.76+(lift(i,46)-a)*0.102
+        let db=vb*0.75+(lift(i,25)-b)*0.125
+        let dc=vc*0.74+(lift(i,5)-c)*0.145
+        let s=std.text.show(gust)
+        s.push(" ")
+        s.push(std.text.show(x))
+        s.push(" ")
+        s.push(std.text.show(a))
+        s.push(" ")
+        s.push(std.text.show(b))
+        s.push(" ")
+        s.push(std.text.show(c))
+        s.push("\n")
+        std.sys.Stdio.write_out(s)?
+        continue(i+1,a+da,b+db,c+dc,da,db,dc,x+speed,speed)
+    }
+}
+test "right first and centre last" {
+    assert lift(24,5)==1.0
+    assert lift(24,25)==0.0
+    assert lift(46,46)==0.0
+}
